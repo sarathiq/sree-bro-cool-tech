@@ -668,21 +668,10 @@
       // Optional: paste an image URL for your logo/photo, or leave "" to use the icon
       avatarImageUrl: "./logo.png",
 
-      // Google Review Rating Display (update these with your real Google rating & reviews)
-      rating: 4.9,
-      reviewCountLabel: "Verified Google Reviews",
-      reviews: [
-        {
-          name: "Karthik R.",
-          stars: 5,
-          text: "Fast, reliable service and very friendly support. Highly recommended!"
-        },
-        {
-          name: "Priya S.",
-          stars: 5,
-          text: "Quick response on WhatsApp and clean professional work. Great experience."
-        }
-      ]
+      // Google Review Rating Display (add your real reviews inside reviews: [] anytime)
+      rating: 5.0,
+      reviewCountLabel: "Google Reviews",
+      reviews: []
     };
 
     // Populate UI from CONFIG
@@ -721,15 +710,20 @@
     document.getElementById("ratingCount").textContent = CONFIG.reviewCountLabel;
 
     const reviewsList = document.getElementById("reviewsList");
-    reviewsList.innerHTML = CONFIG.reviews.map(r => `
-      <article class="review-item">
-        <div class="review-top">
-          <span class="reviewer-name">${r.name}</span>
-          <span class="stars" style="font-size: 0.72rem;" aria-label="${r.stars} out of 5 stars">${renderStars(r.stars)}</span>
-        </div>
-        <p class="review-text">"${r.text}"</p>
-      </article>
-    `).join("");
+    if (CONFIG.reviews && CONFIG.reviews.length > 0) {
+      reviewsList.innerHTML = CONFIG.reviews.map(r => `
+        <article class="review-item">
+          <div class="review-top">
+            <span class="reviewer-name">${r.name}</span>
+            <span class="stars" style="font-size: 0.72rem;" aria-label="${r.stars} out of 5 stars">${renderStars(r.stars)}</span>
+          </div>
+          <p class="review-text">"${r.text}"</p>
+        </article>
+      `).join("");
+    } else {
+      reviewsList.style.display = "none";
+      document.querySelector(".reviews-header").style.marginBottom = "0";
+    }
 
     // Dark / Light mode toggle with persistence
     const htmlEl = document.documentElement;
